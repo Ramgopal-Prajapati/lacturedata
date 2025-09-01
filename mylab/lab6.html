@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>DeviX Solution Virtual Lab 6</title>
+  <style>
+    :root {
+      --bg-primary: #0f2027;
+      --bg-secondary: #203a43;
+      --bg-tertiary: #2c5364;
+      --text-primary: #ffffff;
+      --text-secondary: #00f7ff;
+      --card-bg: rgba(255,255,255,0.05);
+      --border-color: #334155;
+      --button-bg: linear-gradient(90deg,#00f7ff,#00d4ff);
+      --button-text: #000;
+      --shadow-color: rgba(0,255,255,0.2);
+    }
+
+    [data-theme="light"] {
+      --bg-primary: #f0f2f5;
+      --bg-secondary: #ffffff;
+      --bg-tertiary: #e4e6eb;
+      --text-primary: #333333;
+      --text-secondary: #0066cc;
+      --card-bg: rgba(0,0,0,0.05);
+      --border-color: #cccccc;
+      --button-bg: linear-gradient(90deg,#0066cc,#0099ff);
+      --button-text: #fff;
+      --shadow-color: rgba(0,102,204,0.2);
+    }
+
+    *{box-sizing:border-box;font-family:'Segoe UI',sans-serif;margin:0;padding:0}
+    body{
+      background: linear-gradient(135deg,var(--bg-primary),var(--bg-secondary),var(--bg-tertiary));
+      color:var(--text-primary);
+      min-height:100vh;
+      transition: all 0.3s ease;
+    }
+    header{
+      position:relative;text-align:center;
+      padding:100px 20px;
+      background:linear-gradient(120deg,rgba(0,0,0,0.6),rgba(0,0,0,0.6)),url('./b.png') center/cover no-repeat;
+      color:#fff;
+    }
+    header h1{font-size:2.8rem;margin-bottom:0.5rem;text-shadow:0 0 10px var(--text-secondary);}
+    header p{font-size:1.1rem;max-width:650px;margin:0 auto;line-height:1.5}
+
+    .theme-toggle {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      background: var(--card-bg);
+      border: none;
+      border-radius: 50%;
+      width: 40px;
+      height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 0 10px var(--shadow-color);
+      z-index: 1000;
+    }
+
+    .selector{text-align:center;padding:20px;background:var(--card-bg);backdrop-filter:blur(5px);margin:20px auto;border-radius:12px;width:fit-content;box-shadow:0 0 15px var(--shadow-color);}
+    .selector select{padding:10px 15px;font-size:1rem;border-radius:6px;border:none;outline:none;cursor:pointer;background:#1e293b;color:#fff;}
+
+    .main{display:flex;flex-wrap:wrap;padding:20px;gap:20px;justify-content:center}
+    .editor,.output{
+      flex:1 1 350px;min-width:300px;
+      background:var(--card-bg);
+      border-radius:12px;padding:15px;
+      box-shadow:0 0 20px var(--shadow-color);
+    }
+    textarea{
+      width:100%;height:150px;
+      padding:8px;
+      font-family:monospace;
+      background:#0f172a;
+      color:var(--text-secondary);
+      border:1px solid var(--border-color);
+      border-radius:8px;
+      resize:vertical;margin-bottom:8px;
+    }
+    iframe, pre{
+      width:100%;min-height:300px;
+      border:2px solid var(--text-secondary);
+      border-radius:12px;
+      background:#0f172a;color:var(--text-secondary);
+      padding:10px;overflow:auto;
+      box-shadow:0 0 10px var(--shadow-color);
+    }
+    button{
+      margin:10px 0;
+      padding:10px 20px;
+      background:var(--button-bg);
+      color:var(--button-text);font-weight:bold;
+      border:none;border-radius:6px;
+      cursor:pointer;transition:0.3s;
+    }
+    button:hover{transform:scale(1.05);box-shadow:0 0 15px var(--text-secondary);}
+
+    .section{padding:20px;margin:20px;background:var(--card-bg);border-radius:15px;box-shadow:0 0 20px var(--shadow-color)}
+    .section h2{text-align:center;margin-bottom:20px;text-shadow:0 0 8px var(--text-secondary);}
+    .items{display:flex;flex-wrap:wrap;gap:15px;justify-content:center}
+    .card{
+      flex:1 1 200px;
+      border-radius:12px;
+      overflow:hidden;
+      background:var(--card-bg);
+      backdrop-filter:blur(5px);
+      transition:0.3s;
+      box-shadow:0 0 15px var(--shadow-color);
+    }
+    .card:hover{transform:translateY(-5px);box-shadow:0 0 20px var(--shadow-color);}
+    .card img{width:100%;height: 250px;object-fit:cover}
+    .card .info{padding:10px;color:var(--text-primary)}
+    a.resource{display:block;margin-top:8px;color:var(--text-secondary);text-decoration:none;font-weight:600}
+
+    footer{
+      text-align:center;padding:15px;
+      background:rgba(0,0,0,0.7);
+      color:var(--text-secondary);margin-top:30px;
+      box-shadow:0 -2px 20px var(--shadow-color);
+    }
+
+    @media(max-width:600px){
+      header{padding:60px 10px;}
+      header h1{font-size:2rem;}
+    }
+
+    /* Code suggestions */
+    .suggestions {
+      position: absolute;
+      background: #1e293b;
+      border: 1px solid var(--border-color);
+      border-radius: 4px;
+      max-height: 200px;
+      overflow-y: auto;
+      z-index: 100;
+      display: none;
+    }
+    .suggestion-item {
+      padding: 8px;
+      cursor: pointer;
+    }
+    .suggestion-item:hover {
+      background: #334155;
+    }
+
+    /* Error highlighting */
+    .error-line {
+      background: rgba(255, 0, 0, 0.2);
+      position: absolute;
+      width: 100%;
+    }
+
+    /* Debug panel */
+    .debug-panel {
+      background: #1e293b;
+      border-radius: 8px;
+      padding: 10px;
+      margin-top: 10px;
+      border: 1px solid #ff0000;
+    }
+    .debug-title {
+      color: #ff0000;
+      font-weight: bold;
+      margin-bottom: 5px;
+    }
+  </style>
+</head>
+<body>
+  <button class="theme-toggle" id="themeToggle">🌓</button>
+
+  <header>
+    <h1>🧠 DeviX Solution Virtual Coding Lab</h1>
+    <p>Welcome to DeviX Solution — led by Ramgopal Prajapati. We empower learners with hands-on coding practice and vibrant learning resources.</p>
+  </header>
+
+  <div class="selector">
+    <label>Select Programming Language:</label><br>
+    <select id="language" onchange="updateEditor()">
+      <option value="frontend">Frontend (HTML/CSS/JS)</option>
+      <option value="python">Python</option>
+      <option value="java">Java</option>
+      <option value="c">C</option>
+      <option value="cpp">C++</option>
+      <option value="php">PHP</option>
+      <option value="bash">Bash</option>
+      <option value="sql">SQL</option>
+      <option value="ts">TypeScript</option>
+      <option value="markdown">Markdown</option>
+      <option value="go">Go</option>
+      <option value="rust">Rust</option>
+      <option value="ruby">Ruby</option>
+      <option value="swift">Swift</option>
+      <option value="kotlin">Kotlin</option>
+      <option value="scala">Scala</option>
+      <option value="perl">Perl</option>
+      <option value="r">R</option>
+      <option value="dart">Dart</option>
+      <option value="lua">Lua</option>
+      <option value="assembly">Assembly</option>
+      <option value="elixir">Elixir</option>
+      <option value="haskell">Haskell</option>
+    </select>
+  </div>
+
+  <div class="main">
+    <div class="editor" id="editor"></div>
+    <div class="output" id="outContainer">
+      <h1>Your Output Appear here ....</h1>
+      <iframe id="preview"> </iframe>
+      <pre id="console" style="display:none"></pre>
+      <div id="debugPanel" class="debug-panel" style="display:none">
+        <div class="debug-title">Debug Information</div>
+        <div id="debugInfo"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <h2>📚 Top Courses</h2>
+    <div class="items">
+      <div class="card"><img src="./coding.jpg"><div class="info"><strong>HTML & CSS Mastery</strong><p>Responsive websites from scratch.</p></div></div>
+      <div class="card"><img src="./costom.jpeg"><div class="info"><strong>JavaScript Pro</strong><p>Master DOM & advanced JS coding.</p></div></div>
+      <div class="card"><img src="./couns.png"><div class="info"><strong>Python Programming</strong><p>From basics to automation scripts.</p></div></div>
+    </div>
+  </div>
+
+  <div class="section">
+    <h2>🎁 Free Resources</h2>
+    <div class="items">
+      <div class="card"><img src="./intern.jpg"><div class="info"><strong>HTML/CSS Cheatsheet</strong><p>Quick reference guide.</p><a class="resource" href="#">Download PDF</a></div></div>
+      <div class="card"><img src="./online.png"><div class="info"><strong>JS Starter Templates</strong><p>Start coding quickly.</p><a class="resource" href="#">Download</a></div></div>
+    </div>
+  </div>
+
+  <footer>© 2025 DeviX Solution | Crafted by Ramgopal Prajapati</footer>
+
+<script>
+const editor = document.getElementById('editor'), 
+      preview = document.getElementById('preview'), 
+      consoleEl = document.getElementById('console'),
+      debugPanel = document.getElementById('debugPanel'),
+      debugInfo = document.getElementById('debugInfo'),
+      themeToggle = document.getElementById('themeToggle');
+
+// Theme toggle functionality
+themeToggle.addEventListener('click', () => {
+  document.body.dataset.theme = document.body.dataset.theme === 'light' ? 'dark' : 'light';
+  themeToggle.textContent = document.body.dataset.theme === 'light' ? '🌙' : '🌓';
+  localStorage.setItem('theme', document.body.dataset.theme);
+});
+
+// Initialize theme
+if (localStorage.getItem('theme') === 'light') {
+  document.body.dataset.theme = 'light';
+  themeToggle.textContent = '🌙';
+}
+
+// Sample code for different languages
+const samples = {
+  frontend: {
+    html: `<h1>Welcome to DeviX Lab</h1>\n<p>Edit this code to see live changes!</p>`,
+    css: `body {\n  font-family: Arial, sans-serif;\n  background: #f0f0f0;\n  text-align: center;\n}\nh1 {\n  color: #0066cc;\n}`,
+    js: `document.querySelector('h1').addEventListener('click', () => {\n  alert('Hello from DeviX!');\n});`
+  },
+  python: `# Python sample code\nprint("Hello, World!")\n\n# Calculate Fibonacci sequence\ndef fib(n):\n    a, b = 0, 1\n    while a < n:\n        print(a, end=' ')\n        a, b = b, a+b\nfib(1000)`,
+  java: `// Java sample code\npublic class Main {\n    public static void main(String[] args) {\n        System.out.println("Hello, World!");\n        \n        // Print multiplication table\n        for (int i = 1; i <= 10; i++) {\n            System.out.println("5 x " + i + " = " + (5 * i));\n        }\n    }\n}`,
+  c: `// C sample code\n#include <stdio.h>\n\nint main() {\n    printf("Hello, World!\\n");\n    \n    // Factorial calculation\n    int n = 5, fact = 1;\n    for(int i=1; i<=n; i++) fact *= i;\n    printf("Factorial of %d is %d\\n", n, fact);\n    \n    return 0;\n}`,
+  cpp: `// C++ sample code\n#include <iostream>\nusing namespace std;\n\nint main() {\n    cout << "Hello, World!" << endl;\n    \n    // Check if number is prime\n    int num = 29;\n    bool isPrime = true;\n    for(int i=2; i<=num/2; i++) {\n        if(num%i == 0) {\n            isPrime = false;\n            break;\n        }\n    }\n    cout << num << (isPrime ? " is prime" : " is not prime") << endl;\n    \n    return 0;\n}`,
+  php: `<?php\n// PHP sample code\necho "Hello, World!\\n";\n\n// Array manipulation\n$fruits = array("Apple", "Banana", "Cherry");\nforeach($fruits as $fruit) {\n    echo "$fruit\\n";\n}\n\n// Function example\nfunction greet($name) {\n    return "Hello, $name!";\n}\necho greet("DeviX");\n?>`,
+  bash: `#!/bin/bash\n# Bash sample script\necho "Hello, World!"\n\n# List files and count them\nls -l | wc -l\n\n# Simple calculator\nread -p "Enter first number: " num1\nread -p "Enter second number: " num2\nsum=$((num1 + num2))\necho "Sum is: $sum"`,
+  sql: `-- SQL sample code\n-- Create table\nCREATE TABLE users (\n    id INT PRIMARY KEY,\n    name VARCHAR(50),\n    email VARCHAR(100)\n);\n\n-- Insert data\nINSERT INTO users VALUES (1, 'John Doe', 'john@example.com');\nINSERT INTO users VALUES (2, 'Jane Smith', 'jane@example.com');\n\n-- Query data\nSELECT * FROM users;\n\n-- Update record\nUPDATE users SET email = 'john.doe@example.com' WHERE id = 1;\n\n-- Delete record\nDELETE FROM users WHERE id = 2;`,
+  ts: `// TypeScript sample code\ninterface User {\n    name: string;\n    age: number;\n}\n\nfunction greet(user: User): string {\n    return \`Hello, \${user.name}! You are \${user.age} years old.\`;\n}\n\nconst user: User = { name: 'Alice', age: 25 };\nconsole.log(greet(user));\n\n// Generic function\nfunction identity<T>(arg: T): T {\n    return arg;\n}\n\nconsole.log(identity<string>("Hello"));\nconsole.log(identity<number>(42));`,
+  markdown: `# Markdown Sample\n\nThis is a **Markdown** document.\n\n## Features\n\n- Easy to read\n- Simple syntax\n- Supports *formatting*\n\n## Code Block\n\n\`\`\`javascript\nfunction hello() {\n  console.log("Hello, Markdown!");\n}\n\`\`\`\n\n[Learn more](https://www.markdownguide.org)`,
+  go: `// Go sample code\npackage main\n\nimport "fmt"\n\nfunc main() {\n    fmt.Println("Hello, World!")\n    \n    // Slice example\n    nums := []int{1, 2, 3, 4, 5}\n    sum := 0\n    for _, num := range nums {\n        sum += num\n    }\n    fmt.Println("Sum:", sum)\n}`,
+  rust: `// Rust sample code\nfn main() {\n    println!("Hello, World!");\n    \n    // Ownership example\n    let s1 = String::from("hello");\n    let s2 = s1;\n    // println!("{}", s1); // This would cause error\n    println!("{}", s2);\n    \n    // Pattern matching\n    let number = 13;\n    match number {\n        1 => println!("One"),\n        2 | 3 | 5 | 7 | 11 => println!("Prime"),\n        13..=19 => println!("Teen"),\n        _ => println!("Other"),\n    }\n}`,
+  ruby: `# Ruby sample code\nputs "Hello, World!"\n\n# Class example\nclass Person\n  attr_accessor :name, :age\n  \n  def initialize(name, age)\n    @name = name\n    @age = age\n  end\n  \n  def greet\n    puts "Hello, my name is #{@name} and I'm #{@age} years old."\n  end\nend\n\nperson = Person.new("Alice", 30)\nperson.greet`,
+  swift: `// Swift sample code\nimport Foundation\n\nprint("Hello, World!")\n\n// Optional binding\nvar optionalString: String? = "Hello"\nif let string = optionalString {\n    print("String is \\(string)")\n} else {\n    print("String is nil")\n}\n\n// Protocol example\nprotocol Greetable {\n    func greet() -> String\n}\n\nstruct Person: Greetable {\n    var name: String\n    func greet() -> String {\n        return "Hello, \\(name)!"\n    }\n}\n\nlet person = Person(name: "Bob")\nprint(person.greet())`,
+  kotlin: `// Kotlin sample code\nfun main() {\n    println("Hello, World!")\n    \n    // Null safety\n    var nullableString: String? = null\n    println(nullableString?.length ?: "String is null")\n    \n    // Extension function\n    fun String.addExclamation() = this + "!"\n    println("Hello".addExclamation())\n    \n    // Data class\n    data class User(val name: String, val age: Int)\n    val user = User("Alice", 25)\n    println(user)\n}`,
+  scala: `// Scala sample code\nobject Main {\n  def main(args: Array[String]): Unit = {\n    println("Hello, World!")\n    \n    // Higher-order function\n    def operateOnNumbers(a: Int, b: Int, operation: (Int, Int) => Int): Int = {\n      operation(a, b)\n    }\n    \n    val sum = operateOnNumbers(5, 3, (x, y) => x + y)\n    println(s"5 + 3 = $sum")\n    \n    // Case class\n    case class Person(name: String, age: Int)\n    val person = Person("Bob", 30)\n    println(person)\n  }\n}`,
+  perl: `# Perl sample code\nuse strict;\nuse warnings;\n\nprint "Hello, World!\\n";\n\n# Hash example\nmy %fruit_colors = (\n    apple  => 'red',\n    banana => 'yellow',\n    grape  => 'purple'\n);\n\nforeach my $fruit (keys %fruit_colors) {\n    print "$fruit is $fruit_colors{$fruit}\\n";\n}\n\n# Subroutine\nsub greet {\n    my ($name) = @_;\n    return "Hello, $name!";\n}\n\nprint greet("Perl");`,
+  r: `# R sample code\nprint("Hello, World!")\n\n# Vector operations\nnumbers <- c(1, 2, 3, 4, 5)\nprint(paste("Sum:", sum(numbers)))\nprint(paste("Mean:", mean(numbers)))\n\n# Data frame\ndf <- data.frame(\n  name = c("Alice", "Bob", "Charlie"),\n  age = c(25, 30, 35)\n)\nprint(df)\n\n# Plotting\nplot(1:10, rnorm(10), main="Random Points")`,
+  dart: `// Dart sample code\nvoid main() {\n  print('Hello, World!');\n  \n  // Async example\n  fetchData().then((data) => print(data));\n  \n  // Class with named constructor\n  var point = Point.origin();\n  print(point);\n}\n\nFuture<String> fetchData() async {\n  return Future.delayed(Duration(seconds: 1), () => 'Data loaded');\n}\n\nclass Point {\n  final double x, y;\n  \n  Point(this.x, this.y);\n  \n  Point.origin() : x = 0, y = 0;\n  \n  @override\n  String toString() => 'Point($x, $y)';\n}`,
+  lua: `-- Lua sample code\nprint("Hello, World!")\n\n-- Table example\nperson = {\n  name = "Alice",\n  age = 25,\n  greet = function(self)\n    print("Hello, my name is " .. self.name)\n  end\n}\n\nperson:greet()\n\n-- Metatable example\nlocal mt = {\n  __add = function(a, b)\n    return a.value + b.value\n  end\n}\n\nlocal a = {value = 10}\nlocal b = {value = 20}\nsetmetatable(a, mt)\nsetmetatable(b, mt)\nprint(a + b) -- 30`,
+  assembly: `; Assembly sample code (x86)\nsection .data\n    hello db 'Hello, World!', 0\n\nsection .text\n    global _start\n\n_start:\n    ; write(1, hello, 13)\n    mov eax, 4      ; sys_write\n    mov ebx, 1      ; stdout\n    mov ecx, hello  ; message\n    mov edx, 13     ; length\n    int 0x80        ; syscall\n    \n    ; exit(0)\n    mov eax, 1      ; sys_exit\n    mov ebx, 0      ; exit code\n    int 0x80        ; syscall`,
+  elixir: `# Elixir sample code\nIO.puts "Hello, World!"\n\n# Pipe operator\n1..10\n|> Enum.map(&(&1 * 2))\n|> Enum.filter(&(rem(&1, 3) == 0))\n|> IO.inspect\n\n# Pattern matching\ncase {1, 2, 3} do\n  {1, x, 3} when x > 0 ->\n    IO.puts "x is positive: #{x}"\n  _ ->\n    IO.puts "No match"\nend\n\n# Process example\npid = spawn(fn -> IO.puts "Process running" end)`,
+  haskell: `-- Haskell sample code\nmain :: IO ()\nmain = putStrLn "Hello, World!"\n\n-- Recursive function\nfactorial :: Integer -> Integer\nfactorial 0 = 1\nfactorial n = n * factorial (n - 1)\n\n-- List comprehension\nsquares = [x^2 | x <- [1..10], even x]\n\n-- Type class example\nclass Greet a where\n  greet :: a -> String\n\ninstance Greet String where\n  greet name = "Hello, " ++ name ++ "!"\n\nmain = putStrLn $ greet "Haskell"`
+};
+
+// Code suggestions data
+const suggestionsData = {
+  html: ["<!DOCTYPE html>", "<html>", "<head>", "<title>", "<body>", "<div>", "<p>", "<h1> to <h6>", "<a>", "<img>", "<ul>", "<ol>", "<li>", "<table>", "<form>", "<input>", "<button>", "<span>", "<style>", "<script>"],
+  css: ["color:", "background:", "font-size:", "margin:", "padding:", "border:", "display:", "flex:", "grid:", "position:", "width:", "height:", "text-align:", "float:", "clear:", "overflow:", "z-index:", "animation:", "transition:", "@media"],
+  js: ["function", "const", "let", "var", "if", "else", "for", "while", "do", "switch", "case", "break", "continue", "return", "try", "catch", "finally", "throw", "class", "import", "export", "console.log", "document.querySelector", "addEventListener", "setTimeout", "setInterval", "fetch", "Promise", "async", "await"],
+  python: ["def", "class", "if", "elif", "else", "for", "while", "try", "except", "finally", "with", "import", "from", "as", "print", "return", "yield", "lambda", "in", "is", "and", "or", "not", "True", "False", "None", "break", "continue", "pass", "raise"],
+  java: ["public", "private", "protected", "class", "interface", "extends", "implements", "static", "final", "void", "int", "String", "boolean", "if", "else", "for", "while", "do", "switch", "case", "break", "continue", "return", "try", "catch", "finally", "throw", "new", "this", "super"],
+  c: ["#include", "#define", "int", "char", "float", "double", "void", "struct", "typedef", "if", "else", "for", "while", "do", "switch", "case", "break", "continue", "return", "sizeof", "printf", "scanf", "malloc", "free", "NULL"],
+  cpp: ["#include", "using", "namespace", "int", "char", "float", "double", "void", "bool", "class", "struct", "public", "private", "protected", "new", "delete", "if", "else", "for", "while", "do", "switch", "case", "break", "continue", "return", "try", "catch", "throw", "cout", "cin", "endl"],
+  php: ["<?php", "?>", "echo", "print", "function", "class", "if", "else", "elseif", "for", "foreach", "while", "do", "switch", "case", "break", "continue", "return", "try", "catch", "finally", "throw", "new", "public", "private", "protected", "static", "const", "array", "isset", "empty"],
+  bash: ["#!/bin/bash", "echo", "if", "then", "else", "elif", "fi", "for", "while", "do", "done", "case", "esac", "function", "return", "read", "exit", "test", "[ ]", "[[ ]]", "cd", "ls", "mkdir", "rm", "cp", "mv", "grep", "awk", "sed", "chmod", "chown"],
+  sql: ["SELECT", "FROM", "WHERE", "GROUP BY", "HAVING", "ORDER BY", "JOIN", "LEFT JOIN", "RIGHT JOIN", "INNER JOIN", "OUTER JOIN", "UNION", "INSERT INTO", "VALUES", "UPDATE", "SET", "DELETE FROM", "CREATE TABLE", "ALTER TABLE", "DROP TABLE", "INDEX", "PRIMARY KEY", "FOREIGN KEY", "DISTINCT", "COUNT", "SUM", "AVG", "MIN", "MAX"],
+  ts: ["interface", "type", "class", "function", "const", "let", "var", "if", "else", "for", "while", "do", "switch", "case", "break", "continue", "return", "try", "catch", "finally", "throw", "import", "export", "public", "private", "protected", "readonly", "static", "async", "await", "Promise", "any", "unknown", "never", "void"]
+};
+
+async function updateEditor(){
+  const lang = document.getElementById('language').value;
+  consoleEl.style.display = 'none'; 
+  preview.style.display = 'block';
+  debugPanel.style.display = 'none';
+  
+  let html='';
+  if(lang==='frontend'){
+    html = `<label>HTML</label><textarea id="html" oninput="checkErrors('html')" onkeydown="showSuggestions(event, 'html')">${samples.frontend.html}</textarea>
+            <div id="html-suggestions" class="suggestions"></div>
+            <label>CSS</label><textarea id="css" oninput="checkErrors('css')" onkeydown="showSuggestions(event, 'css')">${samples.frontend.css}</textarea>
+            <div id="css-suggestions" class="suggestions"></div>
+            <label>JS</label><textarea id="js" oninput="checkErrors('js')" onkeydown="showSuggestions(event, 'js')">${samples.frontend.js}</textarea>
+            <div id="js-suggestions" class="suggestions"></div>
+            <button onclick="runFrontend()">▶ Run Frontend</button>
+            <button onclick="showDebugInfo('frontend')">🐞 Debug</button>`;
+  } else {
+    html = `<label>${lang.toUpperCase()} Code</label>
+            <textarea id="code" oninput="checkErrors('${lang}')" onkeydown="showSuggestions(event, '${lang}')">${samples[lang] || `// Write your ${lang} code here`}</textarea>
+            <div id="${lang}-suggestions" class="suggestions"></div>
+            <button onclick="runBackend('${lang}')">▶ Run ${lang}</button>
+            <button onclick="showDebugInfo('${lang}')">🐞 Debug</button>`;
+  }
+  editor.innerHTML = html;
+  
+  // Initialize error checking
+  if (lang === 'frontend') {
+    checkErrors('html');
+    checkErrors('css');
+    checkErrors('js');
+  } else {
+    checkErrors(lang);
+  }
+}
+
+function runFrontend(){
+  const html = document.getElementById('html').value;
+  const css = `<style>${document.getElementById('css').value}</style>`;
+  const js = `<script>try {${document.getElementById('js').value}} catch(e) { console.error(e); }<\/script>`;
+  preview.contentDocument.open(); 
+  preview.contentDocument.write(html+css+js); 
+  preview.contentDocument.close();
+}
+
+async function runBackend(lang){
+  const code = document.getElementById('code').value;
+  preview.style.display='none'; 
+  consoleEl.style.display='block'; 
+  consoleEl.textContent='Running...';
+  debugPanel.style.display = 'none';
+  
+  try {
+    const res = await fetch('https://emkc.org/api/v2/piston/execute',{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({
+        language:lang,
+        version:'*',
+        files:[{name:'main.'+lang,content:code}]
+      })
+    });
+    const jsn = await res.json();
+    consoleEl.textContent = jsn.run.output || jsn.run.stderr || '[No output]';
+    
+    // Show debug info if there are errors
+    if (jsn.run.stderr) {
+      showDebugInfo(lang, jsn.run.stderr);
+    }
+  } catch(e){ 
+    consoleEl.textContent = 'Error: '+e;
+    showDebugInfo(lang, e.message);
+  }
+}
+
+// Show code suggestions
+function showSuggestions(event, lang) {
+  const textarea = event.target;
+  const suggestionsDiv = document.getElementById(`${lang}-suggestions`);
+  
+  // Get cursor position
+  const cursorPos = textarea.selectionStart;
+  const textBeforeCursor = textarea.value.substring(0, cursorPos);
+  
+  // Find the last word before cursor
+  const words = textBeforeCursor.split(/[\s\n\(\)\{\}\[\];,]/);
+  const lastWord = words[words.length - 1];
+  
+  if (!lastWord || !suggestionsData[lang]) {
+    suggestionsDiv.style.display = 'none';
+    return;
+  }
+  
+  // Filter suggestions
+  const filtered = suggestionsData[lang].filter(item => 
+    item.toLowerCase().startsWith(lastWord.toLowerCase())
+  );
+  
+  if (filtered.length === 0) {
+    suggestionsDiv.style.display = 'none';
+    return;
+  }
+  
+  // Position the suggestions div
+  const textareaRect = textarea.getBoundingClientRect();
+  const cursorX = textareaRect.left + (cursorPos % 50) * 8;
+  const cursorY = textareaRect.top + Math.floor(cursorPos / 50) * 20;
+  
+  suggestionsDiv.style.left = `${cursorX}px`;
+  suggestionsDiv.style.top = `${cursorY + 20}px`;
+  
+  // Populate suggestions
+  suggestionsDiv.innerHTML = '';
+  filtered.forEach(item => {
+    const div = document.createElement('div');
+    div.className = 'suggestion-item';
+    div.textContent = item;
+    div.onclick = () => {
+      const newText = textarea.value.substring(0, cursorPos - lastWord.length) + 
+                     item + 
+                     textarea.value.substring(cursorPos);
+      textarea.value = newText;
+      suggestionsDiv.style.display = 'none';
+      textarea.focus();
+    };
+    suggestionsDiv.appendChild(div);
+  });
+  
+  suggestionsDiv.style.display = 'block';
+  
+  // Hide suggestions on escape
+  if (event.key === 'Escape') {
+    suggestionsDiv.style.display = 'none';
+  }
+}
+
+// Simple error checking
+function checkErrors(lang) {
+  const textarea = document.getElementById(lang === 'frontend' ? 'html' : 'code');
+  const code = textarea.value;
+  
+  // Remove previous error highlights
+  const existingErrors = textarea.parentElement.querySelectorAll('.error-line');
+  existingErrors.forEach(el => el.remove());
+  
+  // Very basic error detection - in a real app you'd use a proper linter/parser
+  let errors = [];
+  
+  if (lang === 'html') {
+    // Check for unclosed tags
+    const openTags = code.match(/<([a-z][a-z0-9]*)(?![^>]*\/>)[^>]*>/gi) || [];
+    const closeTags = code.match(/<\/([a-z][a-z0-9]*)>/gi) || [];
+    
+    const opened = openTags.map(t => t.replace(/<([a-z][a-z0-9]*).*>/i, '$1').filter(t => !['img', 'br', 'hr', 'input', 'meta', 'link'].includes(t.toLowerCase()));
+    const closed = closeTags.map(t => t.replace(/<\/([a-z][a-z0-9]*)>/i, '$1'));
+    
+    opened.forEach(tag => {
+      if (!closed.includes(tag)) {
+        const pos = code.indexOf(`<${tag}`);
+        errors.push({pos, length: tag.length + 2, message: `Unclosed <${tag}> tag`});
+      }
+    });
+  } else if (lang === 'css') {
+    // Check for unclosed braces
+    const openBraces = (code.match(/{/g) || []).length;
+    const closeBraces = (code.match(/}/g) || []).length;
+    
+    if (openBraces !== closeBraces) {
+      const pos = code.lastIndexOf('{');
+      errors.push({pos, length: 1, message: 'Unmatched curly brace'});
+    }
+  } else if (lang === 'js') {
+    // Try to parse the JS to detect syntax errors
+    try {
+      new Function(code);
+    } catch (e) {
+      const match = e.message.match(/at position (\d+)/);
+      if (match) {
+        const pos = parseInt(match[1]);
+        errors.push({pos, length: 1, message: e.message.split('\n')[0]});
+      }
+    }
+  }
+  
+  // Highlight errors in the textarea
+  errors.forEach(error => {
+    const errorDiv = document.createElement('div');
+    errorDiv.className = 'error-line';
+    errorDiv.title = error.message;
+    
+    // Calculate position (this is simplified)
+    const lines = code.substring(0, error.pos).split('\n');
+    const lineNum = lines.length - 1;
+    const colNum = lines[lines.length - 1].length;
+    
+    errorDiv.style.top = `${lineNum * 20 + 25}px`;
+    errorDiv.style.height = '20px';
+    textarea.parentElement.appendChild(errorDiv);
+  });
+}
+
+// Show debug information
+function showDebugInfo(lang, error) {
+  debugInfo.innerHTML = '';
+  
+  if (lang === 'frontend') {
+    const html = document.getElementById('html').value;
+    const css = document.getElementById('css').value;
+    const js = document.getElementById('js').value;
+    
+    debugInfo.innerHTML += `<h3>HTML Validation</h3>`;
+    debugInfo.innerHTML += `<p>${validateHTML(html)}</p>`;
+    
+    debugInfo.innerHTML += `<h3>CSS Validation</h3>`;
+    debugInfo.innerHTML += `<p>${validateCSS(css)}</p>`;
+    
+    debugInfo.innerHTML += `<h3>JavaScript Errors</h3>`;
+    debugInfo.innerHTML += `<p>${validateJS(js)}</p>`;
+  } else if (error) {
+    debugInfo.innerHTML += `<h3>Error Details</h3>`;
+    debugInfo.innerHTML += `<pre>${error}</pre>`;
+    
+    debugInfo.innerHTML += `<h3>Common ${lang.toUpperCase()} Mistakes</h3>`;
+    debugInfo.innerHTML += `<ul>${getCommonMistakes(lang)}</ul>`;
+  } else {
+    debugInfo.innerHTML += `<h3>Debug Information</h3>`;
+    debugInfo.innerHTML += `<p>No errors detected. Run your code to see debug information.</p>`;
+    
+    debugInfo.innerHTML += `<h3>${lang.toUpperCase()} Tips</h3>`;
+    debugInfo.innerHTML += `<ul>${getLanguageTips(lang)}</ul>`;
+  }
+  
+  debugPanel.style.display = 'block';
+}
+
+// Simple validation functions
+function validateHTML(html) {
+  const errors = [];
+  if (!html.includes('<!DOCTYPE html>')) errors.push('Missing DOCTYPE declaration');
+  if ((html.match(/<div/g) || []).length !== (html.match(/<\/div>/g) || []).length) errors.push('Unmatched div tags');
+  if ((html.match(/<p/g) || []).length !== (html.match(/<\/p>/g) || []).length) errors.push('Unmatched p tags');
+  return errors.length ? errors.join('<br>') : 'No major HTML issues detected';
+}
+
+function validateCSS(css) {
+  const errors = [];
+  const openBraces = (css.match(/{/g) || []).length;
+  const closeBraces = (css.match(/}/g) || []).length;
+  if (openBraces !== closeBraces) errors.push('Unmatched curly braces');
+  return errors.length ? errors.join('<br>') : 'No major CSS issues detected';
+}
+
+function validateJS(js) {
+  try {
+    new Function(js);
+    return 'No syntax errors detected';
+  } catch (e) {
+    return e.message;
+  }
+}
+
+// Get common mistakes for languages
+function getCommonMistakes(lang) {
+  const mistakes = {
+    python: [
+      'Forgetting colons at the end of if/for/while/def/class statements',
+      'Incorrect indentation',
+      'Using = instead of == for comparison',
+      'Modifying a list while iterating over it'
+    ],
+    java: [
+      'Forgetting semicolons at the end of statements',
+      'Using == instead of .equals() for string comparison',
+      'Not handling checked exceptions',
+      'Memory leaks from not closing resources'
+    ],
+    c: [
+      'Forgetting to free malloced memory',
+      'Buffer overflow vulnerabilities',
+      'Using = instead of == for comparison',
+      'Pointer arithmetic errors'
+    ],
+    cpp: [
+      'Memory leaks from new without delete',
+      'Shallow copying when deep copy is needed',
+      'Forgetting virtual destructors in base classes',
+      'Template compilation errors'
+    ],
+    php: [
+      'Missing semicolons',
+      'Using == instead of === for strict comparison',
+      'SQL injection vulnerabilities',
+      'Uninitialized variables'
+    ],
+    bash: [
+      'Spaces in variable assignments (use var=value not var = value)',
+      'Unquoted variables with spaces',
+      'Forgetting to make script executable',
+      'Not checking if commands succeed'
+    ],
+    sql: [
+      'SQL injection vulnerabilities',
+      'Not using indexes on large tables',
+      'SELECT * when only specific columns are needed',
+      'Not using transactions when needed'
+    ],
+    ts: [
+      'Using any type too often',
+      'Not handling null/undefined properly',
+      'Incorrect type definitions',
+      'Not using strict null checks'
+    ]
+  };
+  
+  return (mistakes[lang] || ['No specific mistakes documented for this language'])
+    .map(m => `<li>${m}</li>`).join('');
+}
+
+// Get language tips
+function getLanguageTips(lang) {
+  const tips = {
+    python: [
+      'Use list comprehensions for concise transformations',
+      'Take advantage of Python\'s built-in functions',
+      'Use virtual environments for project dependencies',
+      'Learn about generators for memory-efficient iteration'
+    ],
+    java: [
+      'Follow Java naming conventions',
+      'Use interfaces for abstraction',
+      'Learn the Java Collections framework well',
+      'Consider using modern Java features (streams, lambdas)'
+    ],
+    c: [
+      'Always check return values from system calls',
+      'Use const for values that shouldn\'t change',
+      'Learn pointer arithmetic well',
+      'Use defensive programming techniques'
+    ],
+    cpp: [
+      'Prefer smart pointers over raw pointers',
+      'Learn about RAII (Resource Acquisition Is Initialization)',
+      'Use the STL (Standard Template Library)',
+      'Understand move semantics'
+    ],
+    php: [
+      'Use PHP\'s built-in functions where possible',
+      'Follow PSR standards for code style',
+      'Use prepared statements for database access',
+      'Consider using a framework like Laravel for large projects'
+    ],
+    bash: [
+      'Quote variables to handle spaces properly',
+      'Use set -e to exit on error',
+      'Use [[ ]] for conditional expressions',
+      'Learn about process substitution'
+    ],
+    sql: [
+      'Normalize your database design',
+      'Use indexes wisely',
+      'Learn about JOINs thoroughly',
+      'Use EXPLAIN to analyze query performance'
+    ],
+    ts: [
+      'Use strict type checking',
+      'Leverage TypeScript\'s advanced types',
+      'Use interfaces for object shapes',
+      'Consider using a linter like ESLint'
+    ]
+  };
+  
+  return (tips[lang] || ['No specific tips documented for this language'])
+    .map(t => `<li>${t}</li>`).join('');
+}
+
+window.onload = updateEditor;
+
+// Hide suggestions when clicking outside
+document.addEventListener('click', (e) => {
+  if (!e.target.classList.contains('suggestion-item') && !e.target.classList.contains('suggestions')) {
+    document.querySelectorAll('.suggestions').forEach(el => {
+      el.style.display = 'none';
+    });
+  }
+});
+</script>
+</body>
+</html>

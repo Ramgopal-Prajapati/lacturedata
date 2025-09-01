@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>DeviX Solution Virtual Lab</title>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<style>
+*{box-sizing:border-box;font-family:Segoe UI,sans-serif;margin:0;padding:0}
+body{background:#f5f8fa;color:#333}
+header{background:#002244;color:#fff;padding:20px;text-align:center}
+header p{color:#ccc;font-size:14px}
+.selector{padding:15px;text-align:center}
+.selector select{padding:8px;font-size:16px}
+.main{display:flex;flex-wrap:wrap;padding:20px;gap:20px}
+.editor, .output{flex:1 1 300px;min-width:300px}
+textarea{width:100%;height:150px;padding:8px;font-family:monospace;border:1px solid#ccc;border-radius:6px;resize:vertical}
+iframe, pre{width:100%;height:400px;border:2px solid#002244;border-radius:6px;background:#fff;padding:10px;overflow:auto}
+button{margin:10px 0;padding:10px 20px;background:#002244;color:#fff;border:none;border-radius:6px;cursor:pointer}
+.courses, .free-content{padding:20px;margin:20px;border-radius:10px;background:#fff;box-shadow:0 4px 8px rgba(0,0,0,0.05)}
+.course-flex{display:flex;flex-wrap:wrap;gap:15px}
+.course-card{flex:1 1 200px;background:#fafafa;border:1px solid #eee;border-radius:6px;overflow:hidden;box-shadow:0 2px 4px rgba(0,0,0,0.1)}
+.course-card img{width:100%;height:120px;object-fit:cover}
+.course-card .info{padding:10px}
+h2{color:#002244;margin-bottom:10px}
+ul{padding-left:20px}
+.free{color:green;font-weight:bold}
+footer{background:#002244;color:#fff;padding:10px;text-align:center;font-size:14px}
+</style>
+</head>
+<body>
+<header>
+  <h1>🧠 DeviX Solution Virtual Coding Lab</h1>
+  <p>Practice Programming - Powered by Ramgopal Prajapati</p>
+</header>
+<div class="selector">
+  <label>Select Language:</label><br>
+  <select id="language" onchange="updateEditor()">
+    <option value="frontend">Frontend (HTML/CSS/JS)</option>
+    <option value="python">Python</option>
+    <option value="java">Java</option>
+    <option value="c">C</option>
+    <option value="cpp">C++</option>
+    <option value="php">PHP</option>
+    <option value="bash">Bash</option>
+    <option value="sql">SQL</option>
+    <option value="ts">TypeScript</option>
+  </select>
+</div>
+<div class="main">
+  <div class="editor" id="editor"></div>
+  <div class="output" id="outContainer">
+    <iframe id="preview"></iframe>
+    <pre id="console" style="display:none"></pre>
+  </div>
+</div>
+<div class="courses">
+  <h2>📚 Top 10 Courses</h2>
+  <div class="course-flex">
+    <div class="course-card"><img src="https://via.placeholder.com/300x120?text=HTML"><div class="info"><strong>HTML & CSS Mastery</strong><p>Build beautiful responsive websites.</p></div></div>
+    <div class="course-card"><img src="https://via.placeholder.com/300x120?text=JS"><div class="info"><strong>JavaScript Projects</strong><p>30 fun JS mini-projects.</p></div></div>
+    <div class="course-card"><img src="https://via.placeholder.com/300x120?text=Python"><div class="info"><strong>Python for Beginners</strong><p>Start coding with Python basics.</p></div></div>
+    <div class="course-card"><img src="https://via.placeholder.com/300x120?text=Java"><div class="info"><strong>Java OOP Concepts</strong><p>Learn object-oriented programming.</p></div></div>
+    <div class="course-card"><img src="https://via.placeholder.com/300x120?text=C%2B%2B"><div class="info"><strong>C++ with STL</strong><p>Data structures & algorithms.</p></div></div>
+    <div class="course-card"><img src="https://via.placeholder.com/300x120?text=PHP"><div class="info"><strong>PHP Web Dev</strong><p>Create backend with PHP/MySQL.</p></div></div>
+    <div class="course-card"><img src="https://via.placeholder.com/300x120?text=SQL"><div class="info"><strong>SQL Queries</strong><p>Learn data operations & joins.</p></div></div>
+    <div class="course-card"><img src="https://via.placeholder.com/300x120?text=Bash"><div class="info"><strong>Shell Scripting</strong><p>Task automation in Linux.</p></div></div>
+    <div class="course-card"><img src="https://via.placeholder.com/300x120?text=TS"><div class="info"><strong>TypeScript Essentials</strong><p>Strongly typed JS for scale.</p></div></div>
+    <div class="course-card"><img src="https://via.placeholder.com/300x120?text=React"><div class="info"><strong>React Bootcamp</strong><p>Build dynamic frontends.</p></div></div>
+  </div>
+</div>
+<div class="free-content">
+  <h2>🎁 10+ Free Resources</h2>
+  <ul>
+    <li><span class="free">FREE:</span> HTML/CSS Cheat Sheets</li>
+    <li><span class="free">FREE:</span> JS Starter Templates</li>
+    <li><span class="free">FREE:</span> Python Quickstart Guide</li>
+    <li><span class="free">FREE:</span> Java OOP Summary</li>
+    <li><span class="free">FREE:</span> SQL Query Examples</li>
+    <li><span class="free">FREE:</span> Bash Script Snippets</li>
+    <li><span class="free">FREE:</span> Data Structures Cheatsheet</li>
+    <li><span class="free">FREE:</span> Developer Resume Template</li>
+    <li><span class="free">FREE:</span> Interview MCQ PDFs</li>
+    <li><span class="free">FREE:</span> Frontend Interview Q&A</li>
+  </ul>
+</div>
+<footer>© 2025 DeviX Solution | Crafted by Ramgopal Prajapati</footer>
+
+<script>
+const editor = document.getElementById('editor');
+const preview = document.getElementById('preview');
+const consoleEl = document.getElementById('console');
+
+async function updateEditor() {
+  const lang = document.getElementById('language').value;
+  consoleEl.style.display = 'none';
+  preview.style.display = 'block';
+  let html = '';
+
+  if (lang === 'frontend') {
+    html = `<label>HTML</label><textarea id="html">&lt;h1&gt;Hello, DeviX!&lt;/h1&gt;</textarea>
+      <label>CSS</label><textarea id="css">h1{color:navy;text-align:center;}</textarea>
+      <label>JS</label><textarea id="js">console.log('Hello from JS');</textarea>
+      <button onclick="runFrontend()">▶ Run Frontend</button>`;
+  } else {
+    html = `<label>${lang.toUpperCase()} Code</label><textarea id="code"># Write your ${lang} code here</textarea>
+      <button onclick="runBackend('${lang}')">▶ Run ${lang}</button>`;
+  }
+  editor.innerHTML = html;
+}
+
+function runFrontend() {
+  const html = document.getElementById('html').value;
+  const css = `<style>${document.getElementById('css').value}</style>`;
+  const js = `<script>${document.getElementById('js').value}<\/script>`;
+  preview.contentDocument.open();
+  preview.contentDocument.write(html + css + js);
+  preview.contentDocument.close();
+}
+
+async function runBackend(lang) {
+  const code = document.getElementById('code').value;
+  preview.style.display = 'none';
+  consoleEl.style.display = 'block';
+  consoleEl.textContent = 'Running...';
+  try {
+    const res = await fetch('https://emkc.org/api/v2/piston/execute', {
+      method: 'POST',
+      headers: {'Content-Type':'application/json'},
+      body: JSON.stringify({language: lang, version:'*', files:[{name:'main.'+lang, content:code}]})
+    });
+    const jsn = await res.json();
+    consoleEl.textContent = jsn.run.output || jsn.run.stderr || '[No output]';
+  } catch(e) {
+    consoleEl.textContent = 'Error: '+e;
+  }
+}
+
+window.onload = updateEditor;
+</script>
+</body>
+</html>

@@ -1,0 +1,154 @@
+
+<!-- This lab is working .......... -->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+
+  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>DeviX Solution Virtual Lab</title>
+  <style>
+    *{box-sizing:border-box;font-family:Segoe UI,sans-serif;margin:0;padding:0}
+    body{background:#24f5ea5c;color:#333}
+    header{position:relative;color:#fff;text-align:center;padding:80px 20px;background:url('./b.png') center/cover no-repeat}
+    header::after{content:'';position:absolute;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.5);backdrop-filter:blur(5px)}
+    header *{position:relative;z-index:1}
+    header h1{font-size:2.5rem;margin-bottom:0.5rem}
+    header p{font-size:1.1rem;max-width:600px;margin:0 auto}
+
+    .selector{padding:15px;text-align:center}
+    .selector select{padding:10px 15px;font-size:1rem;border-radius:6px;border:1px solid #ccc}
+
+    .main{display:flex;flex-wrap:wrap;padding:20px;gap:20px}
+    .editor,.output{flex:1 1 300px;min-width:300px}
+    textarea{width:100%;height:150px;padding:8px;font-family:monospace;border:1px solid#ccc;border-radius:6px;resize:vertical}
+    iframe, pre{width:100%;min-height:300px;border:2px solid#002244;border-radius:6px;background:#fff;padding:10px;overflow:auto}
+    button{margin:10px 0;padding:10px 20px;background:#002244;color:#fff;border:none;border-radius:6px;cursor:pointer}
+
+    .section{padding:20px;margin:20px;background:#fff;border-radius:10px;box-shadow:0 4px 8px rgba(0,0,0,0.05)}
+    .items{display:flex;flex-wrap:wrap;gap:15px}
+    .card{flex:1 1 200px;border:1px solid #eee;border-radius:6px;overflow:hidden;box-shadow:0 2px 4px rgba(0,0,0,0.1);background:#fafafa}
+    .card img{width:100%;height:120px;object-fit:cover}
+    .card .info{padding:10px}
+    a.resource{display:block;margin-top:8px;color:#002244;text-decoration:none;font-weight:600}
+
+    @media(max-width:600px){header{padding:60px 10px}header h1{font-size:2rem}}
+  </style>
+</head>
+<body>
+  <header>
+    <h1>🧠 DeviX Solution Virtual Coding Lab</h1>
+    <p>Welcome to DeviX Solution — led by Ramgopal Prajapati. We empower learners with hands-on coding practice and vibrant learning resources.</p>
+  </header>
+
+  <div class="selector">
+    <label>Select Programming Language:</label><br>
+    <select id="language" onchange="updateEditor()">
+      <option value="frontend">Frontend (HTML/CSS/JS)</option>
+      <option value="python">Python</option>
+      <option value="java">Java</option>
+      <option value="c">C</option>
+      <option value="cpp">C++</option>
+      <option value="php">PHP</option>
+      <option value="bash">Bash</option>
+      <option value="sql">SQL</option>
+      <option value="ts">TypeScript</option>
+      <option value="markdown">Markdown</option>
+    </select>
+  </div>
+
+  <div class="main">
+    <div class="editor" id="editor"></div>
+    <div class="output" id="outContainer">
+      <iframe id="preview"></iframe>
+      <pre id="console" style="display:none"></pre>
+    </div>
+  </div>
+
+
+  <div class="section">
+    <h2>📚 Top Courses</h2>
+    <div class="items">
+      <div class="card"><img src="https://via.placeholder.com/300x120?text=HTML"><div class="info"><strong>HTML & CSS Mastery</strong><p>Responsive websites from scratch.</p></div></div>
+      <!-- Repeat similar course cards for other courses -->
+      <!-- Up to 10+ as before -->
+    </div>
+  </div>
+
+
+
+
+
+
+  <div class="section">
+    <h2>🎁 Free Resources</h2>
+    <div class="items">
+      <div class="card"><img src="https://via.placeholder.com/300x120?text=Cheatsheet"><div class="info"><strong>HTML/CSS Cheatsheet</strong><p>Download & keep for easy reference.</p><a class="resource" href="#">Download PDF</a></div></div>
+      <div class="card"><img src="https://via.placeholder.com/300x120?text=JS"><div class="info"><strong>JS Starter Templates</strong><p>Get templates to begin coding fast.</p><a class="resource" href="#">View / Download</a></div></div>
+      <!-- Add more free resource cards -->
+    </div>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <footer style="text-align:center;padding:10px;background:#002244;color:#fff;">© 2025 DeviX Solution | Crafted by Ramgopal Prajapati</footer>
+
+<script>
+const editor = document.getElementById('editor'), preview = document.getElementById('preview'), consoleEl = document.getElementById('console');
+
+async function updateEditor(){
+  const lang = document.getElementById('language').value;
+  consoleEl.style.display = 'none'; preview.style.display = 'block';
+  let html='';
+  if(lang==='frontend'){
+    html = `<label>HTML</label><textarea id="html">&lt;h1&gt;Hello DeviX&lt;/h1&gt;</textarea>
+            <label>CSS</label><textarea id="css">h1{color:navy;text-align:center;}</textarea>
+            <label>JS</label><textarea id="js">console.log('Hello');</textarea>
+            <button onclick="runFrontend()">▶ Run Frontend</button>`;
+  } else {
+    html = `<label>${lang.toUpperCase()} Code</label><textarea id="code">//Write your ${lang} code here</textarea>
+            <button onclick="runBackend('${lang}')">▶ Run ${lang}</button>`;
+  }
+  editor.innerHTML = html;
+}
+
+function runFrontend(){
+  const html = document.getElementById('html').value;
+  const css = `<style>${document.getElementById('css').value}</style>`;
+  const js = `<script>${document.getElementById('js').value}<\/script>`;
+  preview.contentDocument.open(); preview.contentDocument.write(html+css+js); preview.contentDocument.close();
+}
+
+async function runBackend(lang){
+  const code = document.getElementById('code').value;
+  preview.style.display='none'; consoleEl.style.display='block'; consoleEl.textContent='Running...';
+  try {
+    const res = await fetch('https://emkc.org/api/v2/piston/execute',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({language:lang,version:'*',files:[{name:'main.'+lang,content:code}]})});
+    const jsn = await res.json();
+    consoleEl.textContent = jsn.run.output || jsn.run.stderr || '[No output]';
+  } catch(e){ consoleEl.textContent = 'Error: '+e }
+}
+
+window.onload = updateEditor;lab4
+</script>
+</body>
+</html>

@@ -1,0 +1,181 @@
+<!-- Modern DeviX Virtual Coding Lab  design is pefrect , working on it -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>DeviX Solution Virtual Lab 5</title>
+  <style>
+    *{box-sizing:border-box;font-family:'Segoe UI',sans-serif;margin:0;padding:0}
+    body{
+      background: linear-gradient(135deg,#0f2027,#203a43,#2c5364);
+      color:#fff;
+      min-height:100vh;
+    }
+    header{
+      position:relative;text-align:center;
+      padding:100px 20px;
+      background:linear-gradient(120deg,rgba(0,0,0,0.6),rgba(0,0,0,0.6)),url('./b.png') center/cover no-repeat;
+      color:#fff;
+    }
+    header h1{font-size:2.8rem;margin-bottom:0.5rem;text-shadow:0 0 10px #00f7ff;}
+    header p{font-size:1.1rem;max-width:650px;margin:0 auto;line-height:1.5}
+
+    .selector{text-align:center;padding:20px;background:rgba(255,255,255,0.05);backdrop-filter:blur(5px);margin:20px auto;border-radius:12px;width:fit-content;box-shadow:0 0 15px rgba(0,255,255,0.2);}
+    .selector select{padding:10px 15px;font-size:1rem;border-radius:6px;border:none;outline:none;cursor:pointer;background:#1e293b;color:#fff;}
+
+    .main{display:flex;flex-wrap:wrap;padding:20px;gap:20px;justify-content:center}
+    .editor,.output{
+      flex:1 1 350px;min-width:300px;
+      background:rgba(255,255,255,0.05);
+      border-radius:12px;padding:15px;
+      box-shadow:0 0 20px rgba(0,255,255,0.1);
+    }
+    textarea{
+      width:100%;height:150px;
+      padding:8px;
+      font-family:monospace;
+      background:#0f172a;
+      color:#0ff;
+      border:1px solid #334155;
+      border-radius:8px;
+      resize:vertical;margin-bottom:8px;
+    }
+    iframe, pre{
+      width:100%;min-height:300px;
+      border:2px solid #0ff;
+      border-radius:12px;
+      background:#0f172a;color:#0ff;
+      padding:10px;overflow:auto;
+      box-shadow:0 0 10px rgba(0,255,255,0.2);
+    }
+    button{
+      margin:10px 0;
+      padding:10px 20px;
+      background:linear-gradient(90deg,#00f7ff,#00d4ff);
+      color:#000;font-weight:bold;
+      border:none;border-radius:6px;
+      cursor:pointer;transition:0.3s;
+    }
+    button:hover{transform:scale(1.05);box-shadow:0 0 15px #00f7ff;}
+
+    .section{padding:20px;margin:20px;background:rgba(255,255,255,0.05);border-radius:15px;box-shadow:0 0 20px rgba(0,255,255,0.1)}
+    .section h2{text-align:center;margin-bottom:20px;text-shadow:0 0 8px #0ff;}
+    .items{display:flex;flex-wrap:wrap;gap:15px;justify-content:center}
+    .card{
+      flex:1 1 200px;
+      border-radius:12px;
+      overflow:hidden;
+      background:rgba(255,255,255,0.08);
+      backdrop-filter:blur(5px);
+      transition:0.3s;
+      box-shadow:0 0 15px rgba(0,255,255,0.1);
+    }
+    .card:hover{transform:translateY(-5px);box-shadow:0 0 20px rgba(0,255,255,0.3);}
+    .card img{width:100%;height: 250px;object-fit:cover}
+    .card .info{padding:10px;color:#fff}
+    a.resource{display:block;margin-top:8px;color:#0ff;text-decoration:none;font-weight:600}
+
+    footer{
+      text-align:center;padding:15px;
+      background:rgba(0,0,0,0.7);
+      color:#0ff;margin-top:30px;
+      box-shadow:0 -2px 20px rgba(0,255,255,0.2);
+    }
+
+    @media(max-width:600px){
+      header{padding:60px 10px;}
+      header h1{font-size:2rem;}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>🧠 DeviX Solution Virtual Coding Lab</h1>
+    <p>Welcome to DeviX Solution — led by Ramgopal Prajapati. We empower learners with hands-on coding practice and vibrant learning resources.</p>
+  </header>
+
+  <div class="selector">
+    <label>Select Programming Language:</label><br>
+    <select id="language" onchange="updateEditor()">
+      <option value="frontend">Frontend (HTML/CSS/JS)</option>
+      <option value="python">Python</option>
+      <option value="java">Java</option>
+      <option value="c">C</option>
+      <option value="cpp">C++</option>
+      <option value="php">PHP</option>
+      <option value="bash">Bash</option>
+      <option value="sql">SQL</option>
+      <option value="ts">TypeScript</option>
+      <option value="markdown">Markdown</option>
+    </select>
+  </div>
+
+  <div class="main">
+    <div class="editor" id="editor"></div>
+    <div class="output" id="outContainer">
+      <h1>Your Output Appear here ....</h1>
+      <iframe id="preview"> </iframe>
+      <pre id="console" style="display:none"></pre>
+    </div>
+  </div>
+
+  <div class="section">
+    <h2>📚 Top Courses</h2>
+    <div class="items">
+      <div class="card"><img src="./coding.jpg"><div class="info"><strong>HTML & CSS Mastery</strong><p>Responsive websites from scratch.</p></div></div>
+      <div class="card"><img src="./costom.jpeg"><div class="info"><strong>JavaScript Pro</strong><p>Master DOM & advanced JS coding.</p></div></div>
+      <div class="card"><img src="./couns.png"><div class="info"><strong>Python Programming</strong><p>From basics to automation scripts.</p></div></div>
+    </div>
+  </div>
+
+  <div class="section">
+    <h2>🎁 Free Resources</h2>
+    <div class="items">
+      <div class="card"><img src="./intern.jpg"><div class="info"><strong>HTML/CSS Cheatsheet</strong><p>Quick reference guide.</p><a class="resource" href="#">Download PDF</a></div></div>
+      <div class="card"><img src="./online.png"><div class="info"><strong>JS Starter Templates</strong><p>Start coding quickly.</p><a class="resource" href="#">Download</a></div></div>
+    </div>
+  </div>
+
+  <footer>© 2025 DeviX Solution | Crafted by Ramgopal Prajapati</footer>
+
+<script>
+const editor = document.getElementById('editor'), preview = document.getElementById('preview'), consoleEl = document.getElementById('console');
+
+async function updateEditor(){
+  const lang = document.getElementById('language').value;
+  consoleEl.style.display = 'none'; preview.style.display = 'block';
+  let html='';
+  if(lang==='frontend'){
+    html = `<label>HTML</label><textarea id="html">&lt;h1&gt;Hello DeviX&lt;/h1&gt;</textarea>
+            <label>CSS</label><textarea id="css">h1{color:cyan;text-align:center;}</textarea>
+            <label>JS</label><textarea id="js">console.log('Hello');</textarea>
+            <button onclick="runFrontend()">▶ Run Frontend</button>`;
+  } else {
+    html = `<label>${lang.toUpperCase()} Code</label><textarea id="code">//Write your ${lang} code here</textarea>
+            <button onclick="runBackend('${lang}')">▶ Run ${lang}</button>`;
+  }
+  editor.innerHTML = html;
+}
+
+function runFrontend(){
+  const html = document.getElementById('html').value;
+  const css = `<style>${document.getElementById('css').value}</style>`;
+  const js = `<script>${document.getElementById('js').value}<\/script>`;
+  preview.contentDocument.open(); preview.contentDocument.write(html+css+js); preview.contentDocument.close();
+}
+
+async function runBackend(lang){
+  const code = document.getElementById('code').value;
+  preview.style.display='none'; consoleEl.style.display='block'; consoleEl.textContent='Running...';
+  try {
+    const res = await fetch('https://emkc.org/api/v2/piston/execute',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({language:lang,version:'*',files:[{name:'main.'+lang,content:code}]})});
+    const jsn = await res.json();
+    consoleEl.textContent = jsn.run.output || jsn.run.stderr || '[No output]';
+  } catch(e){ consoleEl.textContent = 'Error: '+e }
+}
+
+window.onload = updateEditor;
+</script>
+</body>
+</html>

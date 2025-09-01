@@ -1,0 +1,197 @@
+<html>
+  <head>
+    <link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin="" />
+    <link
+      rel="stylesheet"
+      as="style"
+      onload="this.rel='stylesheet'"
+      href="https://fonts.googleapis.com/css2?display=swap&amp;family=Noto+Sans%3Awght%40400%3B500%3B700%3B900&amp;family=Space+Grotesk%3Awght%40400%3B500%3B700"
+    />
+
+    <title>Stitch Design</title>
+    <link rel="icon" type="image/x-icon" href="data:image/x-icon;base64," />
+
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  </head>
+  <body>
+    <div
+      class="relative flex size-full min-h-screen flex-col bg-[#111a22] dark justify-between group/design-root overflow-x-hidden"
+      style='font-family: "Space Grotesk", "Noto Sans", sans-serif;'
+    >
+      <div>
+        <div class="flex items-center bg-[#111a22] p-4 pb-2 justify-between">
+          <h2 class="text-white text-lg font-bold leading-tight tracking-[-0.015em] flex-1 text-center pl-12">TeeTime</h2>
+          <div class="flex w-12 items-center justify-end">
+            <button
+              class="flex max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-12 bg-transparent text-white gap-2 text-base font-bold leading-normal tracking-[0.015em] min-w-0 p-0"
+            >
+              <div class="text-white" data-icon="ShoppingBag" data-size="24px" data-weight="regular">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24px" height="24px" fill="currentColor" viewBox="0 0 256 256">
+                  <path
+                    d="M216,40H40A16,16,0,0,0,24,56V200a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V56A16,16,0,0,0,216,40Zm0,160H40V56H216V200ZM176,88a48,48,0,0,1-96,0,8,8,0,0,1,16,0,32,32,0,0,0,64,0,8,8,0,0,1,16,0Z"
+                  ></path>
+                </svg>
+              </div>
+            </button>
+          </div>
+        </div>
+        <div class="px-4 py-3">
+          <label class="flex flex-col min-w-40 h-12 w-full">
+            <div class="flex w-full flex-1 items-stretch rounded-lg h-full">
+              <div
+                class="text-[#93adc8] flex border-none bg-[#243647] items-center justify-center pl-4 rounded-l-lg border-r-0"
+                data-icon="MagnifyingGlass"
+                data-size="24px"
+                data-weight="regular"
+              >
+                <svg xmlns="http://www.w3.org/2000/svg" width="24px" height="24px" fill="currentColor" viewBox="0 0 256 256">
+                  <path d="M229.66,218.34l-50.07-50.06a88.11,88.11,0,1,0-11.31,11.31l50.06,50.07a8,8,0,0,0,11.32-11.32ZM40,112a72,72,0,1,1,72,72A72.08,72.08,0,0,1,40,112Z"></path>
+                </svg>
+              </div>
+              <input
+                placeholder="Search for t-shirts"
+                class="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-lg text-white focus:outline-0 focus:ring-0 border-none bg-[#243647] focus:border-none h-full placeholder:text-[#93adc8] px-4 rounded-l-none border-l-0 pl-2 text-base font-normal leading-normal"
+                value=""
+              />
+            </div>
+          </label>
+        </div>
+        <div class="pb-3">
+          <div class="flex border-b border-[#344d65] px-4 gap-8">
+            <a class="flex flex-col items-center justify-center border-b-[3px] border-b-[#1980e6] text-white pb-[13px] pt-4" href="#">
+              <p class="text-white text-sm font-bold leading-normal tracking-[0.015em]">Men</p>
+            </a>
+            <a class="flex flex-col items-center justify-center border-b-[3px] border-b-transparent text-[#93adc8] pb-[13px] pt-4" href="#">
+              <p class="text-[#93adc8] text-sm font-bold leading-normal tracking-[0.015em]">Women</p>
+            </a>
+            <a class="flex flex-col items-center justify-center border-b-[3px] border-b-transparent text-[#93adc8] pb-[13px] pt-4" href="#">
+              <p class="text-[#93adc8] text-sm font-bold leading-normal tracking-[0.015em]">Brands</p>
+            </a>
+            <a class="flex flex-col items-center justify-center border-b-[3px] border-b-transparent text-[#93adc8] pb-[13px] pt-4" href="#">
+              <p class="text-[#93adc8] text-sm font-bold leading-normal tracking-[0.015em]">Sale</p>
+            </a>
+          </div>
+        </div>
+        <div class="@container">
+          <div class="@[480px]:px-4 @[480px]:py-3">
+            <div
+              class="bg-cover bg-center flex flex-col justify-end overflow-hidden bg-[#111a22] @[480px]:rounded-lg min-h-[218px]"
+              style='background-image: linear-gradient(0deg, rgba(0, 0, 0, 0.4) 0%, rgba(0, 0, 0, 0) 25%), url("https://lh3.googleusercontent.com/aida-public/AB6AXuCgLYeUfepu3lSg7JdP62uk9WULsEjKWSPwpidIZMrHVzhVb6x7HVEpemXMAEfTj4MkfinbqoEuyUiB8KMvpDx4wjSSCUyKT2wu-HmXwa2F3WscTmZ69pUdEc6LeU0BvHXCGJ8fbSOq58GFbOr13YVN_tn8C9t_YKC_WnIVUYcZBnfn475riRu5yUP6L0y_bCTRjf06zf4MXJIT9LkzcoX7To2sWCGLimr1yEIZs0tJTqLUUCJSCzbzgsBuEvkrrNJcTbkwjc7JPy4X");'
+            >
+              <div class="flex p-4"><p class="text-white tracking-light text-[28px] font-bold leading-tight">New Arrivals</p></div>
+            </div>
+          </div>
+        </div>
+        <h2 class="text-white text-[22px] font-bold leading-tight tracking-[-0.015em] px-4 pb-3 pt-5">Featured</h2>
+        <div class="flex overflow-y-auto [-ms-scrollbar-style:none] [scrollbar-width:none] [&amp;::-webkit-scrollbar]:hidden">
+          <div class="flex items-stretch p-4 gap-3">
+            <div class="flex h-full flex-1 flex-col gap-4 rounded-lg min-w-40">
+              <div
+                class="w-full bg-center bg-no-repeat aspect-square bg-cover rounded-lg flex flex-col"
+                style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuA3ZLFB8dquM-spV3YlCNibZnyu9-d3p3XZAlg4IoqgYvEa19v9Ke_CFOlG7-VcHZD1-GlBiX5vtRti0TLVSHELm54xyFY5Ecn_5Zh2O6-nIMg5lKAA66cXStMH8KtMKI3EHJxOU3TAdp2Nlagtyy3NzB_1sVOYeu5JWCK7Nja_PQRlI6cFJxgwtIy3zbRdIX-1LlGnHtbRLpH48rrHz5IM1HHVs1LdYMH2PJZiS9-7uS8Vip1B_f19HR2y3Ni7drKLpAdR1eBFakN1");'
+              ></div>
+              <div>
+                <p class="text-white text-base font-medium leading-normal">Graphic Tee</p>
+                <p class="text-[#93adc8] text-sm font-normal leading-normal">$25</p>
+              </div>
+            </div>
+            <div class="flex h-full flex-1 flex-col gap-4 rounded-lg min-w-40">
+              <div
+                class="w-full bg-center bg-no-repeat aspect-square bg-cover rounded-lg flex flex-col"
+                style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAkawjhSlg_-y5EZZ75Tt2VWk4-3_kjdR4tzmv_Ae4yJyM0ta3-gqML4Xgf9qv8keQmZE6wJFANZ5LjSM6LjQzqbWI4ihBsT5C6aK6l-3PTZJZy5bdulHiN8wUHbfm1IrB3OUEj2CuXkZ1eoz8LkGqM52KXiCTEXgNs-nugo7uw99HDvmGIP-s9p1h68a9pdHYU2UmNwzLEV3NdhqABRaf4n8MQ6eSB6i5Q9xdBhDW0QvbqJRZ8sYzqVfJYUmwnt8RtsgoVk529Zpen");'
+              ></div>
+              <div>
+                <p class="text-white text-base font-medium leading-normal">Vintage Tee</p>
+                <p class="text-[#93adc8] text-sm font-normal leading-normal">$30</p>
+              </div>
+            </div>
+            <div class="flex h-full flex-1 flex-col gap-4 rounded-lg min-w-40">
+              <div
+                class="w-full bg-center bg-no-repeat aspect-square bg-cover rounded-lg flex flex-col"
+                style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCb3L6LHM4vueX6Dw006-yRTw06K9svouymIypCrEMF86AwgTcqzBC8jjiEUxb3gDxxSc-kFin62GUy-SIQhnUbXidBPO8zmJUKR2a9jYPFsOz2-HT1qD3-PMlTP0e-h17lp4gg18c2VQXxN4trpwfjlOMt7E3wLyJptNDdYYj9UYUdRcGJyfsZK-jyKuZyXiKG8Wt3OzjIv3WdXbmtSHOduw2vZFxwJs3Cd9YuWeCEEMdaUKnNAuZjUY6J-8c3cOCQGsyMj-vDMXUv");'
+              ></div>
+              <div>
+                <p class="text-white text-base font-medium leading-normal">Sports Tee</p>
+                <p class="text-[#93adc8] text-sm font-normal leading-normal">$20</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <h2 class="text-white text-[22px] font-bold leading-tight tracking-[-0.015em] px-4 pb-3 pt-5">Popular Brands</h2>
+        <div class="grid grid-cols-[repeat(auto-fit,minmax(158px,1fr))] gap-3 p-4">
+          <div class="flex flex-col gap-3 text-center">
+            <div class="px-4">
+              <div
+                class="w-full bg-center bg-no-repeat aspect-square bg-cover rounded-full"
+                style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDKdrw9KzsjuSc-b43YHGZu1WEsf-hzLYu9gUC5DBpScrDVPyK8AWqbO642Ynk8GwlV0UEaDWw3i2sp2bbj8J19OGWdwX_nBS77bcgK8WXCn4fU74o_ZZamLT_nRu1OwwTCPzUl9gE0p3pQvJEXtIwxI5OtAtDSntVORM8LS348P1v7wTcWiZr6Em_oEOWidqizzKf3CNEkT3fTzxlmTxjNiVXhIFZQFiaFFmbPjHxysvEzkpoheUSLMxWzQPQN-YCq9uqC973W1zYw");'
+              ></div>
+            </div>
+          </div>
+          <div class="flex flex-col gap-3 text-center">
+            <div class="px-4">
+              <div
+                class="w-full bg-center bg-no-repeat aspect-square bg-cover rounded-full"
+                style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuB64cakZ_82gMzs_UwoBiFYuHIXUpDTxIVlzyHC8pRds195ux1G94PCF_tszwYNbCPWqhf-bu01aiFLhpqScUleE44pObQeQobzv0FBGlyo0EhKQlugl8DEFsAuvBnxEm85g6PFM9OWdQcvNgeS0ONYA_FFc3AIpi0srO97n1i2Dgn_iIIOxuCiU98PGmxKPm0J07fIv_lIfUMfSB3bFrROLb0LNTu5av9Se3g6nyfXb1quk-juk00px1OPsUWak-2L1ERusqQQEamG");'
+              ></div>
+            </div>
+          </div>
+          <div class="flex flex-col gap-3 text-center">
+            <div class="px-4">
+              <div
+                class="w-full bg-center bg-no-repeat aspect-square bg-cover rounded-full"
+                style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuD9thhgxvUvi6Gv24AbEjUbb3aHYSB2ahoD7gkJnGzzDbsyn1ajfGHBOfwbLB_FtGgFZM-v3ncafaXVWcs_0ZU36io0AqDYlyh_TAg8y0bKPFb5_xm1zpy69xBD19Ie5i46AbzQY-s5W41UOMGcdz_R3I1YVYGlT1gFt-_tqsjcoh63ZqO8nQ_165y1yWwo0BdezMGRj20YcqvbHgMWQ800lHdFVfScd1bqQIHg0p4rHQfhMkbCH_PTvaUkoA-zELbLXAS-yPpKZ24U");'
+              ></div>
+            </div>
+          </div>
+          <div class="flex flex-col gap-3 text-center">
+            <div class="px-4">
+              <div
+                class="w-full bg-center bg-no-repeat aspect-square bg-cover rounded-full"
+                style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAwYs8GXm55DrJJlBOqOSqphFxDQo5vtYUo1-CFv01yJLE3gGz2sy-gqYrW-o4hQogza2l971bQzf96PCSD7UBWuH4IsLhhMbMGr9lEN1iL0_3fRa4JblvMjPkoYKBs0qe4y1wTmTX1ho0_czQuyG92ZVzgEZFV9gnZ0o9mAYOAQSkgKNF6pkqHYWjn_60cGvcJURGC6OG2RffRojWMS59QoZv8UuF99nWZtADmOOd3i5WSlwBo_ztFZsrOSblf5g373fmA_idM3Vm7");'
+              ></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="flex gap-2 border-t border-[#243647] bg-[#1a2632] px-4 pb-3 pt-2">
+          <a class="just flex flex-1 flex-col items-center justify-end gap-1 rounded-full text-white" href="#">
+            <div class="text-white flex h-8 items-center justify-center" data-icon="House" data-size="24px" data-weight="fill">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24px" height="24px" fill="currentColor" viewBox="0 0 256 256">
+                <path
+                  d="M224,115.55V208a16,16,0,0,1-16,16H168a16,16,0,0,1-16-16V168a8,8,0,0,0-8-8H112a8,8,0,0,0-8,8v40a16,16,0,0,1-16,16H48a16,16,0,0,1-16-16V115.55a16,16,0,0,1,5.17-11.78l80-75.48.11-.11a16,16,0,0,1,21.53,0,1.14,1.14,0,0,0,.11.11l80,75.48A16,16,0,0,1,224,115.55Z"
+                ></path>
+              </svg>
+            </div>
+            <p class="text-white text-xs font-medium leading-normal tracking-[0.015em]">Home</p>
+          </a>
+          <a class="just flex flex-1 flex-col items-center justify-end gap-1 text-[#93adc8]" href="#">
+            <div class="text-[#93adc8] flex h-8 items-center justify-center" data-icon="Heart" data-size="24px" data-weight="regular">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24px" height="24px" fill="currentColor" viewBox="0 0 256 256">
+                <path
+                  d="M178,32c-20.65,0-38.73,8.88-50,23.89C116.73,40.88,98.65,32,78,32A62.07,62.07,0,0,0,16,94c0,70,103.79,126.66,108.21,129a8,8,0,0,0,7.58,0C136.21,220.66,240,164,240,94A62.07,62.07,0,0,0,178,32ZM128,206.8C109.74,196.16,32,147.69,32,94A46.06,46.06,0,0,1,78,48c19.45,0,35.78,10.36,42.6,27a8,8,0,0,0,14.8,0c6.82-16.67,23.15-27,42.6-27a46.06,46.06,0,0,1,46,46C224,147.61,146.24,196.15,128,206.8Z"
+                ></path>
+              </svg>
+            </div>
+            <p class="text-[#93adc8] text-xs font-medium leading-normal tracking-[0.015em]">Wishlist</p>
+          </a>
+          <a class="just flex flex-1 flex-col items-center justify-end gap-1 text-[#93adc8]" href="#">
+            <div class="text-[#93adc8] flex h-8 items-center justify-center" data-icon="User" data-size="24px" data-weight="regular">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24px" height="24px" fill="currentColor" viewBox="0 0 256 256">
+                <path
+                  d="M230.92,212c-15.23-26.33-38.7-45.21-66.09-54.16a72,72,0,1,0-73.66,0C63.78,166.78,40.31,185.66,25.08,212a8,8,0,1,0,13.85,8c18.84-32.56,52.14-52,89.07-52s70.23,19.44,89.07,52a8,8,0,1,0,13.85-8ZM72,96a56,56,0,1,1,56,56A56.06,56.06,0,0,1,72,96Z"
+                ></path>
+              </svg>
+            </div>
+            <p class="text-[#93adc8] text-xs font-medium leading-normal tracking-[0.015em]">Profile</p>
+          </a>
+        </div>
+        <div class="h-5 bg-[#1a2632]"></div>
+      </div>
+    </div>
+  </body>
+</html>
+
+
+
+

@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>DeviX Solution Virtual Lab</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
+    body { background: #f5f8fa; color: #333; }
+    header { background: #002244; color: white; padding: 20px; text-align: center; }
+    header h1 { font-size: 32px; }
+    header p { font-size: 14px; color: #ccc; }
+
+    .container { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; padding: 20px; }
+
+    .editor { display: flex; flex-direction: column; gap: 10px; }
+    textarea {
+      width: 100%;
+      height: 150px;
+      padding: 10px;
+      font-family: monospace;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      resize: vertical;
+    }
+    iframe {
+      width: 100%;
+      height: 500px;
+      border: 2px solid #002244;
+      border-radius: 8px;
+      background: white;
+    }
+
+    .courses, .free-content {
+      margin: 20px;
+      padding: 20px;
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+    }
+
+    h2 { color: #002244; margin-bottom: 10px; }
+
+    ul { list-style-type: square; padding-left: 20px; }
+    li { margin-bottom: 6px; }
+
+    .free { color: green; font-weight: bold; }
+    footer {
+      text-align: center;
+      padding: 10px;
+      background: #002244;
+      color: white;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>🧠 DeviX Solution Virtual Coding Lab</h1>
+    <p>Practice HTML, CSS, JS by Ramgopal Prajapati</p>
+  </header>
+
+  <div class="container">
+    <div class="editor">
+      <label>HTML</label>
+      <textarea id="html" placeholder="Write HTML code here...">&lt;h1&gt;Hello, DeviX!&lt;/h1&gt;</textarea>
+
+      <label>CSS</label>
+      <textarea id="css" placeholder="Write CSS code here...">h1 { color: navy; text-align: center; }</textarea>
+
+      <label>JavaScript</label>
+      <textarea id="js" placeholder="Write JS code here...">console.log("Welcome to DeviX Lab!");</textarea>
+
+      <button onclick="runCode()" style="margin-top: 10px; padding: 10px; background-color: #002244; color: white; border: none; border-radius: 6px; cursor: pointer;">▶ Run Code</button>
+    </div>
+
+    <div>
+      <h2>🔍 Live Preview</h2>
+      <iframe id="preview"></iframe>
+    </div>
+  </div>
+
+  <div class="courses">
+    <h2>📚 Available Courses</h2>
+    <ul>
+      <li>HTML & CSS for Beginners</li>
+      <li>JavaScript Basics</li>
+      <li>Responsive Web Design</li>
+      <li>Mini Projects with JS</li>
+      <li>Advanced JavaScript & DOM</li>
+    </ul>
+  </div>
+
+  <div class="free-content">
+    <h2>🎁 Free Content</h2>
+    <ul>
+      <li><span class="free">FREE:</span> HTML Cheat Sheet (Download PDF)</li>
+      <li><span class="free">FREE:</span> 5 JavaScript Practice Tasks</li>
+      <li><span class="free">FREE:</span> CSS Flexbox Playground</li>
+      <li><span class="free">FREE:</span> Beginner Project Templates</li>
+    </ul>
+  </div>
+
+  <footer>
+    © 2025 DeviX Solution | Crafted by Ramgopal Prajapati
+  </footer>
+
+  <script>
+    function runCode() {
+      const html = document.getElementById("html").value;
+      const css = "<style>" + document.getElementById("css").value + "</style>";
+      const js = "<script>" + document.getElementById("js").value + "<\/script>";
+      const output = html + css + js;
+      const iframe = document.getElementById("preview");
+      iframe.contentDocument.open();
+      iframe.contentDocument.write(output);
+      iframe.contentDocument.close();
+    }
+
+    // Run default code on load
+    window.onload = runCode;
+  </script>
+</body>
+</html>
